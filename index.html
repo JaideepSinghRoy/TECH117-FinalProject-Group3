@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procrastination Preventer</title>
+
+  <!-- Prism.js syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+
+  <!-- Includes the stylesheet file styles.css -->
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<script>
+  window.addEventListener("beforeprint", () => {
+    const proto = document.getElementById("prototypeImage");
+    const printHeroImg = document.querySelector("#print-hero img");
+
+    if (proto && printHeroImg) {
+      printHeroImg.src = proto.src;
+    }
+  });
+</script>
+
+
+<body>
+  <!-- Fixed Navigation Menu -->
+  <nav id="menu">
+    <h3>Menu</h3>
+    <ul>
+      <li><a href="#top">Title</a></li>
+      <li><a href="#information">Project Information</a></li>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#circuit-diagram">Circuit</a></li>
+      <li><a href="#environment">Environment</a></li>
+      <li><a href="#bom">BoM</a></li>
+      <li><a href="#prototype">Prototype</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </nav>
+ <button class="print-button" onclick="window.print()" style="position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-size: 0.9rem; z-index: 2000;">  Print This Page </button>
+
+  <h1 id="top">Procrastination Preventer </h1>
+<div id="print-hero">
+    <img src="" alt="">
+</div>
+
+  <section id="information">
+    <h2>Project Information</h2>
+    <p><strong>Course:</strong> TECH 117 (Electronics Engineering Technology, Fall 2026)</p>
+    <p><strong>Instructor:</strong> Ph.D. Ana Rodrigues</p>
+    <p><strong>Team Members:</strong></p>
+    <ul>
+      <li>Kayden Sukhlal</li>
+      <li>Jaideep Roy</li>
+      <li>Sebastian Osterling</li>
+      <li>Arjo Gargantiel</li>
+    </ul>
+  </section>
+
+<section id="introduction">
+    <h2>Introduction</h2>
+    <p>The <strong>Procrastination Preventer</strong> Our project, the procrastination preventor relates closely with the goal of Quality an education because it helps any student that struggles with any distractions specifically on their phone by putting it in a locked box where it cannot be accessed for a period of time making them be more focused on their work rather than scrolling.</p>
+
+    <h3>What Does The Project Need To Do</h3>
+    <ul>
+      <li><strong>Automated Motorized Locking & Unlocking:</strong> A 5V stepper motor closes the door shut when a countdown starts and opens when the timer ends.</li>
+      <li><strong>Keypad-Driven Dual Timers:</strong> The user inputs a durations for both a <em>Study Timer</em> and a <em>Break Timer</em> using the keypad.</li>
+      <li><strong>Visual Telemetry & Status LEDs:</strong> A 1602A LCD screen displays live  time, while  LEDs (Red, Green, Blue) visually signal system states (e.g., Red = Locked/Study, Green = Unlocked/Break, Blue = Menu Setup).</li>
+      <li><strong>Charging & Headphone Cable Passthrough:</strong> A cut-out port allows charging or wired audio access while keeping the phone inside.</li>
+    </ul>
+
+    <h3>How We Know If It Works Well</h3>
+    <p>How we would measure its success is firstly if the box is able to close and open on its own, opening and closing when the timer is set and ends.secondly the box has to lock in place to prevent anyone from getting the phone before its timer ends serving its main purpose.thrid has an indicator for the user to confirm that it is locked and cannot be opened. Lastly this is more of a gimmick but has a hole for its charging port or wired headphones to be accessed.</p>
+
+    <h3>What Might Make It Harder To Finish</h3>
+    <p>The more difficult part of the project would have to be coding the functions of the system such as, the motor that closes/opens the door, the keypad display that takes inputs for time,the Light indicator that turns green and red based on if it's unlocked or not.</p>
+    <ul>
+      <li><strong>Stepper Motor Torque & Driver Supply:</strong> The stepper motor requires  step sequencing and stable power draw to open and close smoothly this is why we only get to use one for it to be compatible with the arduino.</li>
+    </ul>
+  </section>
+
+  <section id="circuit-diagram">
+    <h2>Circuit Diagram</h2>
+    <p>The potentiometer sets the timer duration, which is displayed live on the 16x2 LCD screen. Pressing the start button triggers the SG90 servo motor to rotate 90 degrees and engage the physical box latch. The Arduino counts down the remaining time on the LCD screen, holding the servo locked until the timer reaches zero.</p>
+    <img src="https://user60670.na.imgto.link/public/20261124/51cce39ed966c5d438300ed5-circutdiagram.avif" alt="Procrastination Preventer circuit diagram featuring Arduino Uno, Servo, LCD, and Potentiometer">
+  </section>
+
+  <section id="environment">
+    <h2>Environmental Impact Assessment</h2>
+    <ul>
+      <li><strong>Materials:</strong> Keypad: one part instead of many buttons, so less manufacturing and waste, 1 motor: roughly half the resource impact of 2, Fewer components means less e-waste (goals 7 & 12).1 motor uses less copper, magnet material, and housing, A keypad uses less plastic and wiring than separate buttons.</li>
+      <li><strong>Energy Efficiency:</strong> 1 motor draws less total power per lock cycle, A keypad scans fewer lines than many buttons, and staying within the microcontroller’s limits allows a smaller, lower-power chip.</li>
+      <li><strong>Reusability:</strong> A keypad is standard and easy to replace or reuse, Spare inputs let you reprogram the circuit later.</li>
+      <li><strong>Packaging & Shipping:</strong> Fewer parts mean a smaller, lighter product and less packaging.</li>
+      <img src="https://user60670.na.imgto.link/public/20261124/69b9c14d24f02a6159fd13f9-screenshot-2026-11-24-133647.avif" alt="Environmental Impact Assessment Image">
+    </ul>
+  </section>
+
+<section id="bom">
+    <h2>Bill of Materials (BoM)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arduino Uno Rev3</td>
+          <td>1</td>
+          <td>$27.60</td>
+          <td>$27.60</td>
+          <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino Store</a></td>
+        </tr>
+        <tr>
+          <td>LEDs</td>
+          <td>3</td>
+          <td>$0.10</td>
+          <td>$0.30</td>
+          <td><a href="https://www.digikey.ca/en/products/detail/everlight-electronics-co-ltd/HLMPD150A/2675555">Digikey</a></td>
+        </tr>
+        <tr>
+        <tr>
+          <td>SG90 Micro Servo Motor</td>
+          <td>1</td>
+          <td>$3.95</td>
+          <td>$3.95</td>
+          <td><a href="https://www.adafruit.com/product/169">Adafruit</a></td>
+        </tr>
+        <tr>
+          <td>16x2 LCD Display with I2C Module</td>
+          <td>1</td>
+          <td>$9.95</td>
+          <td>$9.95</td>
+          <td><a href="https://www.adafruit.com/product/398">Adafruit</a></td>
+        </tr>
+        <tr>
+          <td>10kΩ Rotary Potentiometer</td>
+          <td>1</td>
+          <td>$0.95</td>
+          <td>$0.95</td>
+          <td><a href="https://www.sparkfun.com/products/9806">SparkFun</a></td>
+        </tr>
+        <tr>
+          <td>Resistors</td>
+          <td>1</td>
+          <td>$0.05</td>
+          <td>$0.05</td>
+          <td><a href="https://www.digikey.ca/en/products/detail/stackpole-electronics-inc/CF14JT220R/1741346?s=N4IgTCBcDaIMIDECMAWAUgFTGADAJQAIQBdAXyA">Digikey</a></td>
+        </tr>
+        <tr>
+          <td>Breadboard & Jumper Wires</td>
+          <td>1 set</td>
+          <td>$8.45</td>
+          <td>$8.45</td>
+          <td><a href="https://www.sparkfun.com/products/12002">SparkFun</a></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Estimated Total</td>
+          <td>$51.35</td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+<section id="prototype">
+    <h2>Prototype</h2>
+
+    <h3>How to Use the Prototype</h3>
+    <p><strong>1. Set the Timer:</strong> Put phone in the enclosure and use the keypad to enter your desired countdown time.</p>
+
+    <p><strong>2. Lock and Start:</strong> The box locks when you press the start button.</p>
+
+    <p><strong>3. Pause or Reset:</strong> While the timer is running, you can pause it by pressing the pause button. To reset the timer, press the reset button.</p>
+
+    <p><strong>4. Unlock When Done:</strong> When the timer reaches zero, the box will automatically unlock.</p>
+
+    <h3>Prototype Images</h3>
+    <p><strong>Assembled &amp; Powered Prototype:</strong> Completed control box powered on in setup mode, displaying <code>Set time: 00:00</code> on the LCD with the yellow status LED lit, connected to the clear phone enclosure and servo latch.</p>
+    <img id="prototypeImage" src="assembled-view.jpg" alt="Powered-on Procrastination Preventer prototype showing Set time 00:00 on the LCD, yellow LED lit, and the clear phone box with servo lock">
+
+    <p><strong>Exterior View:</strong> Top panel with the 4x4 matrix keypad, 16x2 LCD screen, and metal latch bracket.</p>
+    <img src="external-view.jpg" alt="Exterior view of the Procrastination Preventer prototype showing the keypad, LCD screen, and latch bracket">
+
+    <p><strong>Interior View:</strong> Open enclosure showing the internal connections between the Arduino Uno, breadboard, TK85 I2C keypad adapter, 1602A LCD, and status LEDs.</p>
+    <img src="internal-view.jpg" alt="Interior view of the open Procrastination Preventer prototype showing the Arduino Uno, breadboard, and wiring">
+  </section>
+
+
+<section id="code">
+    <h2>Arduino Code</h2>
+    <p>Our Arduino code runs the Procrastination Preventer by switching between four modes: setting the time, running the countdown, pausing, and finishing. Each part of the hardware is set up at the start and controlled through its own functions.</p>
+
+    <h3>Subsystems</h3>
+    <p><strong>Status LEDs:</strong> We used pins 7, 8, and 9 to control the yellow, green, and red LEDs. The <code>setLeds()</code> function turns them on or off depending on what the box is doing—yellow means you can type in a time, green means the timer is running and locked, and red means time is up.</p>
+    <pre><code class="language-cpp">const int green  = 8;        // timer running
+const int red    = 9;        // timer finished
+const int yellow = 7;        // timer can be edited
+
+void setLeds(bool g, bool r, bool y) {
+  digitalWrite(green,  g ? HIGH : LOW);
+  digitalWrite(red,    r ? HIGH : LOW);
+  digitalWrite(yellow, y ? HIGH : LOW);
+}</code></pre>
+
+    <p><strong>Servo Motor:</strong> Because Serial communication is not used in this sketch, the servo signal wire is connected to pin 1 to act as the physical lock. Instead of snapping immediately, <code>sweepServo()</code> moves it smoothly in small 2-degree steps between 0 degrees (unlocked) and 80 degrees (locked) so it does not jerk the latch.</p>
+    <pre><code class="language-cpp">const int SERVO_PIN   = 1;   // servo signal wire
+const int SERVO_START = 0;   // position while setting / after finishing
+const int SERVO_END   = 80;  // position while the timer is counting down
+
+void sweepServo(int from, int to) {
+  int step = (to &gt; from) ? 2 : -2;
+  for (int a = from; a != to; a += step) {
+    servo.write(a);
+    delay(8);
+  }
+  servo.write(to);
+}</code></pre>
+
+    <p><strong>16x2 LCD Screen:</strong> The LCD is wired in 4-bit mode on pins 2, 3, 4, 5, 11, and 12 using the <code>LiquidCrystal</code> library. Functions like <code>showStatus()</code> and <code>showTime()</code> clear each row and print messages on the top line and the MM:SS timer centered on the bottom line.</p>
+    <pre><code class="language-cpp">const int RS = 12, E = 11, D4 = 5, D5 = 4, D6 = 3, D7 = 2;
+LiquidCrystal lcd(RS, E, D4, D5, D6, D7);</code></pre>
+
+    <p><strong>TK85 I2C Keypad:</strong> Instead of taking up eight digital pins, our 4x4 keypad communicates over I2C on pins A4 and A5 at address <code>0x20</code> using the <code>I2CKeyPad</code> library.</p>
+    <pre><code class="language-cpp">char keymap[19] = "123A456B789C*0#DNF";
+I2CKeyPad keyPad(0x20);</code></pre>
+
+    <h3>Main Operation</h3>
+    <p>When the Arduino powers on, it starts in the setting mode with the yellow LED on and the servo unlocked at 0 degrees. Typing numbers 0 through 9 enters the minutes and seconds from right to left just like a microwave. Pressing D acts as a backspace, and pressing C or * clears the screen back to zero.</p>
+    <p>Once a time is entered, pressing A or # starts the countdown. The green LED turns on, the servo rotates to 80 degrees to lock the box, and the screen counts down every second. If you need to pause while it is running, pressing B holds the timer while keeping the box locked, and pressing A or B again resumes it. Pressing C or * at any point cancels the timer and unlocks the box early. When the clock hits 00:00, the red LED turns on, the screen says "Time's up!", and the servo swings back to 0 degrees to unlock. Pressing any key after that goes back to the setup screen.</p>
+
+    <h3>Control Timing</h3>
+    <p>Instead of using <code>delay()</code> in the main loop, which would freeze the keypad while waiting for a second to pass, the code uses <code>millis()</code> to handle timing for each part separately. The keypad is checked every 20 milliseconds and only registers a press when the key changes, which prevents accidental double-inputs without slowing down the clock.</p>
+    <p>While the timer is running, a separate <code>millis()</code> check runs every 1000 milliseconds to subtract one second and update the LCD. Inside <code>startTimer()</code>, we also start the countdown clock right after <code>sweepServo()</code> finishes moving so the user does not lose a second of their timer while the motor is closing the lock. Finally, <code>Wire.setClock(100000)</code> sets the I2C speed to 100 kHz in setup so the keypad communicates reliably with the Arduino.</p>
+
+    <h3>Full Code</h3>
+    <div class="code-container" style="position: relative;">
+      <button class="copy-btn" onclick="copyCode()" style="position:absolute; top:8px; right:8px; z-index:10;">Copy</button>
+
+      <pre class="line-numbers">
+<code id="arduinoCode" class="language-cpp">
+// ===== Libraries =====
+#include &lt;LiquidCrystal.h&gt;   // 16x2 LCD
+#include &lt;Wire.h&gt;            // I2C (used by the TK85 keypad)
+#include &lt;I2CKeyPad.h&gt;       // Rob Tillaart's driver for the TK85
+#include &lt;Servo.h&gt;           // Servo motor
+
+
+// ===== LEDs =====
+// NOTE: pins 0 and 1 are the Serial pins, so Serial is NOT used in this sketch.
+const int green  = 8;        // timer running
+const int red    = 9;        // timer finished
+const int yellow = 7;       // timer can be edited
+
+
+// ===== Servo =====
+const int SERVO_PIN   = 1;  // servo signal wire
+const int SERVO_START = 0; // position while setting / after finishing
+const int SERVO_END   = 80;   // position while the timer is counting down
+Servo servo;
+
+
+// ===== LCD (4-bit mode) =====
+// LCD pin:  RS  E   D4 D5 D6 D7
+const int RS = 12, E = 11, D4 = 5, D5 = 4, D6 = 3, D7 = 2;
+LiquidCrystal lcd(RS, E, D4, D5, D6, D7);
+
+
+// ===== TK85 I2C keypad (PCF8574 at address 0x20) =====
+// Uses only 4 wires: GND, 5V, SDA (A4), SCL (A5).
+// 16 keys, then N (no key) and F (fail). Pick the map for your keypad:
+char keymap[19] = "123A456B789C*0#DNF";    // soft membrane keypad
+I2CKeyPad keyPad(0x20);      // address is fixed on the TK85
+char lastKey = 'N';          // last key seen, used to detect new presses
+unsigned long lastScan = 0;  // time of the last keypad scan
+
+
+// ===== Timer state =====
+enum State { SETTING, RUNNING, PAUSED, DONE }; // timer modes
+State state = SETTING;       // current mode
+
+
+String digits = "";          // typed digits, up to 4 (MMSS)
+long remaining = 0;          // seconds left on the countdown
+unsigned long lastTick = 0;  // time of the last one-second tick
+
+
+// ===== Turn the three LEDs on/off in one call =====
+void setLeds(bool g, bool r, bool y) {
+  digitalWrite(green,  g ? HIGH : LOW);
+  digitalWrite(red,    r ? HIGH : LOW);
+  digitalWrite(yellow, y ? HIGH : LOW);
+}
+
+
+// ===== Move the servo smoothly from one angle to another =====
+void sweepServo(int from, int to) {
+  int step = (to &gt; from) ? 2 : -2;   // direction of travel
+  for (int a = from; a != to; a += step) {
+    servo.write(a);
+    delay(8);                        // small pause makes the motion smooth
+  }
+  servo.write(to);                   // make sure we land exactly on target
+}
+
+
+// ===== Print a status message on LCD line 1 =====
+void showStatus(const char *text) {
+  lcd.setCursor(0, 0);
+  lcd.print("                ");     // clear the line
+  lcd.setCursor(0, 0);
+  lcd.print(text);
+}
+
+
+// ===== Print seconds as MM:SS on LCD line 2 =====
+void showTime(long totalSec) {
+  char buf[10];
+  sprintf(buf, "%02d:%02d", (int)(totalSec / 60), (int)(totalSec % 60));
+  lcd.setCursor(0, 1);
+  lcd.print("                ");     // clear the line
+  lcd.setCursor(5, 1);               // roughly centered
+  lcd.print(buf);
+}
+
+
+// ===== Show typed digits as MM:SS, filled from the right (like a microwave) =====
+void showEntry() {
+  String padded = digits;
+  while (padded.length() &lt; 4) padded = "0" + padded;   // pad with leading zeros
+  String text = padded.substring(0, 2) + ":" + padded.substring(2, 4);
+  lcd.setCursor(0, 1);
+  lcd.print("                ");
+  lcd.setCursor(5, 1);
+  lcd.print(text);
+}
+
+
+// ===== Convert the typed digits into total seconds =====
+long enteredSeconds() {
+  String padded = digits;
+  while (padded.length() &lt; 4) padded = "0" + padded;
+  int mm = padded.substring(0, 2).toInt();             // minutes
+  int ss = padded.substring(2, 4).toInt();             // seconds
+  return (long)mm * 60 + ss;
+}
+
+
+// ===== Go back to the "set time" screen =====
+void resetTimer() {
+  state = SETTING;
+  digits = "";
+  remaining = 0;
+  setLeds(false, false, true);       // yellow: timer can be edited
+  servo.write(SERVO_START);          // servo back to 180
+  showStatus("Set time:");
+  showEntry();
+}
+
+
+// ===== Begin the countdown =====
+void startTimer() {
+  remaining = enteredSeconds();
+  if (remaining &lt;= 0) return;        // ignore start with no time entered
+  state = RUNNING;
+  setLeds(true, false, false);       // green: timer running
+  showStatus("Running...");
+  showTime(remaining);
+  sweepServo(SERVO_START, SERVO_END);  // servo moves 180 -&gt; 0 and stays at 0
+  lastTick = millis();               // start counting after the servo is in place
+}
+
+
+// ===== Called when the countdown reaches zero =====
+void finishTimer() {
+  state = DONE;
+  setLeds(false, true, false);       // red: timer finished
+  showStatus("Time's up!");
+  sweepServo(SERVO_END, SERVO_START);  // servo moves 0 -&gt; 180
+}
+
+
+// ===== React to a key press, depending on the current state =====
+void handleKey(char key) {
+  switch (state) {
+
+
+    case SETTING:                              // typing the time
+      if (key &gt;= '0' &amp;&amp; key &lt;= '9') {          // add a digit
+        if (digits.length() &lt; 4) digits += key;
+        showEntry();
+      }
+      else if (key == 'D') {                   // backspace
+        if (digits.length() &gt; 0) digits.remove(digits.length() - 1);
+        showEntry();
+      }
+      else if (key == 'A' || key == '#') {     // start
+        startTimer();
+      }
+      else if (key == 'C' || key == '*') {     // clear entry
+        resetTimer();
+      }
+      break;
+
+
+    case RUNNING:                              // counting down
+      if (key == 'B') {                        // pause (green stays on, servo holds)
+        state = PAUSED;
+        showStatus("Paused");
+      }
+      else if (key == 'C' || key == '*') {     // reset
+        resetTimer();
+      }
+      break;
+
+
+    case PAUSED:                               // countdown on hold
+      if (key == 'B' || key == 'A') {          // resume
+        state = RUNNING;
+        lastTick = millis();                   // restart the one-second clock
+        showStatus("Running...");
+      }
+      else if (key == 'C' || key == '*') {     // reset
+        resetTimer();
+      }
+      break;
+
+
+    case DONE:                                 // any key goes back to setup
+      resetTimer();
+      break;
+  }
+}
+
+
+// ===== Runs once at power-up =====
+void setup() {
+  pinMode(green, OUTPUT);
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  servo.attach(SERVO_PIN);
+  lcd.begin(16, 2);                  // 16 columns, 2 rows
+
+
+  Wire.begin();                      // start I2C on A4/A5
+  Wire.setClock(100000);             // PCF8574 is rated for 100 kHz
+  keyPad.begin();                    // connect to the keypad
+  keyPad.loadKeyMap(keymap);         // load the key layout
+
+
+  resetTimer();                      // show the starting screen
+}
+
+
+// ===== Runs over and over =====
+void loop() {
+  // --- Read the keypad every 20 ms ---
+  if (millis() - lastScan &gt;= 20) {
+    lastScan = millis();
+    char c = keyPad.getChar();
+    if (c != 'F') {                  // ignore "fail" (two keys pressed at once)
+      if (c != lastKey) {            // only act when the key changes
+        if (c != 'N') handleKey(c);  // 'N' means no key is pressed
+        lastKey = c;
+      }
+    }
+  }
+
+
+  // --- Count down once per second ---
+  if (state == RUNNING &amp;&amp; millis() - lastTick &gt;= 1000) {
+    lastTick += 1000;
+    remaining--;
+    showTime(remaining);
+    if (remaining &lt;= 0) {
+      finishTimer();
+    }
+  }
+}
+</code>
+      </pre>
+    </div>
+
+    <script>
+      function copyCode() {
+        const code = document.getElementById('arduinoCode').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          alert('Code copied to clipboard!');
+        });
+      }
+    </script>
+  </section>
+
+
+
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <p><strong>Lesson:</strong> One thing we learned is to communicate with each other to explain your ideas and input to make our products better and to improve and accomplish work that was able to be done in the given amount of time, in turn we made a product that we all think is good and can be used by students to improve everyone's quality in education by taking their phones as a distraction. One major challenge that was faced by us is our over confidence in making a circuit we all thought that it was going to be easy and customizable beyond the time we were given how we solved it was by making cuts and reorganized ourselves to make our product good but achievable in the given amount of time so that we would not have to worry on delivering an empty promise.</p>
+    <p><strong>Expansions:</strong> Along with this we would expand the timer code to include a break timer to allow the consumer to have a break to use their device at any time for a set time and then put the device back when they choose their break is done or when their break timer rings.</p>
+  </section>
+
+ <section id="references">
+  <h2>References</h2>
+
+  <ul>
+    <li>
+      <a href="https://www.arduino.cc/en/Guide/ArduinoUno">Arduino Uno Guide</a> - Official Arduino documentation for the Arduino Uno board.
+    </li>
+      <li>
+      <a href="https://www.youtube.com/watch?v=T00WozfH-44">Collision Warning System Project</a> - YouTube video demonstrating the collision warning system project.
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=xf4Bnm8edAg">Collision Warning System Project</a> - YouTube video demonstrating the collision warning system project.
+    </li>
+    <li>
+        <a href="https://www.arduino.cc/reference/en/libraries/servo/">Arduino Servo Library Documentation</a> - Technical reference for controlling pulse-width modulation (PWM) signals to drive servo motor latch mechanisms.
+      </li>
+      <li>
+        <a href="https://docs.arduino.cc/learn/electronics/liquid-crystal-displays/">Arduino LiquidCrystal & I2C Guide</a> - Technical specification and interfacing documentation for displaying countdown timers on 16x2 LCD modules.
+      </li>
+      <li>
+        <a href="https://www.adafruit.com/product/169">Adafruit SG90 Servo Technical Specs</a> - Specification details, torque ratings, and operating voltage ranges for the micro servo motor.
+      </li>
+    <li>
+        <a href="https://www.hackster.io/engineerkid/arduino-controlled-safe-locker-344caf">Arduino Controlled Safe Locker</a> - Reference implementation for building motorized safe locking mechanisms and electronic latches.
+      </li>
+      <li>
+        <a href="https://www.circuitbasics.com/how-to-set-up-a-keypad-on-an-arduino/">How to Set Up a Keypad on an Arduino</a> - Interfacing tutorial for setting up matrix keypads, parsing inputs, and configuring timer parameters.
+      </li>
+  </ul>
+</section>
+
+
+</body>
+
+</html>
+
